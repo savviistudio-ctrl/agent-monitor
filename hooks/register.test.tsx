@@ -298,14 +298,14 @@ test('minimized, it shows a head per running agent and the count', async ($, on)
   await ui.unmount()
 })
 
-const gremlinsIn = (source: string): string[] => [...new Set([...source.matchAll(/clipPath id="(\w+)cut"/g)].map(m => m[1]!))]
+const gremlinsIn = (source: string): string[] => [...new Set([...source.matchAll(/clipPath id="gc-(\w+)"/g)].map(m => m[1]!))]
 
 test('with no helpers running, the main gremlin holds desk 1', async ($, on) => {
   const w: World = { now: 1_000, agents: () => [], sets: [] }
   engine(on, w)
   await start($)
   await tick($)
-  expect(gremlinsIn(await floor($))).toEqual(['Original'])
+  expect(gremlinsIn(await floor($))).toEqual(['Grem'])
 })
 
 test('agents at desks at once each get a different gremlin, and keep it', async ($, on) => {
@@ -315,7 +315,7 @@ test('agents at desks at once each get a different gremlin, and keep it', async 
   await start($)
   await tick($)
   const first = gremlinsIn(await floor($))
-  expect(first.length).toBe(6) // Original, Pip, Delta, Curl, Moss, Specs: one each
+  expect(first.length).toBe(6) // Grem, Pip, Delta, Curl, Moss, Specs: one each
   w.now += 2_000
   await tick($)
   expect(gremlinsIn(await floor($)).sort()).toEqual([...first].sort())
@@ -341,7 +341,7 @@ test('a small office draws the textured gremlins', async ($, on) => {
   engine(on, w)
   await start($)
   await tick($)
-  expect(await floor($)).toContain('d="M-16') // a band of the wash texture
+  expect(await floor($)).toContain('<pattern id="gt-') // the wash's stripes
 })
 
 test('a board an earlier version stored is declined', async ($, on) => {

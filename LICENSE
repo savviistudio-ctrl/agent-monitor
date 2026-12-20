@@ -26,11 +26,11 @@ SOFTWARE.
 
 Copyright (c) 2026 savviistudio-ctrl. All rights reserved.
 
-The gremlin characters (Original, Pip, Delta, Curl, Moss and Specs) and their
+The gremlin characters (Grem, Pip, Delta, Curl, Moss and Specs) and their
 designs are not covered by the MIT License above. This means:
 
   - everything in art/
-  - hooks/gremlins.ts, which is generated from art/
+  - hooks/gremlins.ts, which draws them
   - .claude-plugin/icon.png and the images in assets/
 
 You may install and use Agent Monitor, which draws these characters, and you

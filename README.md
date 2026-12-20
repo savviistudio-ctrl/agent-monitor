@@ -10,10 +10,10 @@ running, and a warning when it looks stuck.
 
 ## The gremlins
 
-Six characters work the desks: **Original**, **Pip**, **Delta**, **Curl**,
+Six characters work the desks: **Grem**, **Pip**, **Delta**, **Curl**,
 **Moss** and **Specs**. Agents at desks at the same time each get a different
 one, and an agent keeps its gremlin until it leaves. When no helpers are
-running, your main session's gremlin (Original) holds desk 1, so the office is
+running, your main session's gremlin, Grem, holds desk 1, so the office is
 never empty.
 
 ![Each gremlin working, thinking, waiting and stuck](assets/desks.png)
@@ -63,18 +63,14 @@ raises a toast and a desktop notification, once.
 
 ## Changing the gremlins
 
-The art lives in `art/gremlins/`: one folder per character, one SVG per pose
-(`work`, `think`, `wait`, `quiet`, `stuck`, `walk`), each drawn in a 52 x 72 box.
-Open `art/gremlins/index.html` to see them all. After editing the art, rebuild
-the module the plugin draws from:
+The gremlins are drawn in code, in `hooks/gremlins.ts`. Each one is a few
+numbers: its outline, its colors, and where its eyes, mouth, paws and feet sit.
+One function draws any of them in any pose (`work`, `think`, `wait`, `quiet`,
+`stuck`, `walk`), in a 52 x 72 box. To add a gremlin, add an entry to
+`CHARACTERS`; the desks hand it out with the rest.
 
-```
-python scripts/build-gremlins.py
-```
-
-It writes `hooks/gremlins.ts`. To keep each drawing under the app's size limit,
-the build drops the fine texture hairlines and keeps the outline, the color
-wash and its bands, and the highlights.
+The drawings they follow are in `art/gremlins/`, one SVG per pose. Open
+`art/gremlins/index.html` to see them all.
 
 ## Developing
 
@@ -90,4 +86,4 @@ The code is MIT licensed. The gremlin characters and their art are all rights
 reserved: you can install and use them in Agent Monitor, but not reuse them
 elsewhere. See [LICENSE](LICENSE).
 
-Version 0.3.0.
+Version 0.3.1.

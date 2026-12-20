@@ -2,7 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { AgentInfo, Elements, EngineInterface, Register } from 'claude-code'
 
 import type { Activity, Board, Kind, Level, Pose, Row, Screen, View } from '../types'
-import { CHARACTERS } from './gremlins.js'
+import { CHARACTERS, drawGremlin } from './gremlins.js'
 import type { Character, GremlinPose } from './gremlins.js'
 
 type Dollar = EngineInterface
@@ -345,7 +345,7 @@ function pickCharacter(key: string): number {
   return h % CHARACTERS.length
 }
 
-/** A row's gremlin: Original, Pip, Delta, Curl, Moss or Specs (hooks/gremlins.ts). */
+/** A row's gremlin: Grem, Pip, Delta, Curl, Moss or Specs (hooks/gremlins.ts). */
 const charOf = (r: Pick<Row, 'character'>): Character => CHARACTERS[r.character] ?? CHARACTERS[0]!
 
 function mix(hex: string, to: string, t: number): string {
@@ -527,10 +527,7 @@ function seatSvg(pose: Pose, screen: Screen, ch: Character | null): string {
  */
 function gremlin(pose: GremlinPose, ch: Character, textured = true): string {
   const breathe = pose === 'wait' ? 'brw' : pose === 'work' || pose === 'think' ? 'brf' : ''
-  return (
-    `<g transform="translate(124 28)"><defs>${ch.defs}</defs>` +
-    `<g class="tb"><g class="${breathe}">${textured ? ch.body : ch.flat}${ch.faces[pose] ?? ch.faces.quiet}</g></g></g>`
-  )
+  return `<g transform="translate(124 28)"><g class="tb"><g class="${breathe}">${drawGremlin(ch, pose, textured)}</g></g></g>`
 }
 
 function facadeA(): string {
@@ -765,7 +762,7 @@ function headsSvg(heads: { char: Character; pose: GremlinPose }[]): string {
   const drawn = heads
     .map(
       ({ char, pose }, i) =>
-        `<g transform="translate(${3 + i * 18} 1.2) scale(.3)"><defs>${char.defs}</defs>${char.flat}${char.faces[pose]}</g>`,
+        `<g transform="translate(${3 + i * 18} 1.2) scale(.3)">${drawGremlin(char, pose, false)}</g>`,
     )
     .join('')
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} 24" width="${w}" height="24">${drawn}</svg>`
