@@ -1,0 +1,10 @@
+{
+  "name": "agent-monitor",
+  "version": "0.3.0",
+  "description": "A pane beside the chat that shows every subagent live, as gremlins at desks on a 2.5D office floor (or as desk cards, or a text list): what each is doing, its current tool, how long it has run, and a warning when it looks stuck. Six gremlins: Original, Pip, Delta, Curl, Moss and Specs.",
+  "author": { "name": "savviistudio-ctrl" },
+  "homepage": "https://github.com/savviistudio-ctrl/agent-monitor",
+  "repository": "https://github.com/savviistudio-ctrl/agent-monitor",
+  "icon": "./.claude-plugin/icon.png",
+  "types": "./types/index.d.ts"
+}

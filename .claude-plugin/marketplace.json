@@ -1,0 +1,12 @@
+{
+  "name": "agent-monitor",
+  "owner": { "name": "savviistudio-ctrl" },
+  "description": "Agent Monitor: a Claude Code pane that shows your subagents as gremlins at desks.",
+  "plugins": [
+    {
+      "name": "agent-monitor",
+      "source": "./",
+      "description": "Your subagents as gremlins at desks, live, with stuck warnings."
+    }
+  ]
+}
